@@ -322,13 +322,12 @@ final class CycleUsageAggregator {
         return route.first?.hasPrefix("magpie") == true && route.contains("agy-cli")
     }
 
-    /// Antigravity 周期只接入 Gemini 共享池（5H / WK）：Argon / Carbon 有独立周额度池，
-    /// Claude / GPT 走另一组额度，未识别模型（`unknown`）无法判断归属，都不计入。
+    /// Antigravity 周期只接入 Gemini 共享池（5H / WK）：Argon 有独立周额度池，
+    /// Carbon 已归入 Gemini Models 共享池；Claude / GPT 走另一组额度，未识别模型（`unknown`）无法判断归属，都不计入。
     nonisolated static func countsTowardAntigravityGeminiPool(model: String) -> Bool {
         let name = model.lowercased()
         return name.hasPrefix("gemini-")
             && name != "gemini-4-argon"
-            && name != "gemini-4-carbon"
     }
 
     /// Codex / Claude 自己日志里的请求是否计入订阅消耗，按模型名近似判断。

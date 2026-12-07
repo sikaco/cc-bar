@@ -2909,7 +2909,8 @@ final class QuotaParsingTests: XCTestCase {
         XCTAssertEqual(CycleUsageAggregator.cycleApp(app: .dsh, model: "agy/gemini-4-neon"), .antigravity)
         XCTAssertEqual(CycleUsageAggregator.cycleApp(app: .pi, model: "google-antigravity/gemini-4-hydrogen"), .antigravity)
         XCTAssertNil(CycleUsageAggregator.cycleApp(app: .pi, model: "antigravity/gemini-4-argon"))
-        XCTAssertNil(CycleUsageAggregator.cycleApp(app: .pi, model: "magpie/agy-cli/gemini-4-carbon"))
+        XCTAssertEqual(CycleUsageAggregator.cycleApp(app: .pi, model: "magpie/agy-cli/gemini-4-carbon"), .antigravity)
+        XCTAssertTrue(CycleUsageAggregator.isSubscriptionUsage(app: .antigravity, model: "gemini-4-carbon"))
         XCTAssertNil(CycleUsageAggregator.cycleApp(app: .pi, model: "antigravity/claude-sonnet-5"))
         XCTAssertNil(CycleUsageAggregator.cycleApp(app: .pi, model: "google/gemini-4-hydrogen"))
 
